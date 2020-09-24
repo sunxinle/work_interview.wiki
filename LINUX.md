@@ -114,7 +114,7 @@ ___
 ___
 
 ## [awk](https://www.jb51.net/article/98140.htm)  
-## [](https://segmentfault.com/a/1190000020178452?utm_source=tag-newest)
+## [具体命令](https://segmentfault.com/a/1190000020178452?utm_source=tag-newest)
 awk去掉重复的模式如下    
 `!a[]++`  
 `其中表示整行，表示第一列，表示第二列...`
