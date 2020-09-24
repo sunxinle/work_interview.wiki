@@ -110,3 +110,64 @@ ___
 
 ___
 ## [netstat](https://www.jb51.net/article/98140.htm)
+
+___
+
+## [awk](https://www.jb51.net/article/98140.htm)  
+## [](https://segmentfault.com/a/1190000020178452?utm_source=tag-newest)
+awk去掉重复的模式如下    
+`!a[]++`  
+`其中表示整行，表示第一列，表示第二列...`
+
+
+
+文件如下：
+
+    [root@localhost cc]# cat 1.txt
+    adc 1 2
+    a d a
+    a 3 adf
+    a d b
+    a 3 adf
+
+1、去重第一列重复的行
+
+    [root@localhost cc]# cat test.txt |awk '!a[$1]++{print}'
+    adc 1 2
+    a d a
+
+取重复的行第一行输出
+
+2、去重以第一列和第二列重复的行
+
+    [root@localhost cc]# cat test.txt |awk '!a[$1" "$2]++{print}'
+    adc 1 2
+    a d a
+    a 3 adf
+
+3、去除重复的行
+
+    [root@localhost cc]# cat test.txt |awk '!a[$0]++{print}'
+    adc 1 2
+    a d a
+    a 3 adf
+    a d b
+
+4、只显示重复行
+
+    [root@localhost cc]# cat 2.txt |awk 'a[$0]++{print}'
+    a 3 adf  
+ 
+
+5. 对第一列和第二列进行去重，并打印显示不重复记录
+
+    cat test_awk.txt | awk '!a[$1" "$2]++{print}'
+ 
+6. 对第一列去重，并记录不重复行数
+
+    cat test_awk.txt | awk '!a[$1]++' | wc -l
+ 
+
+7. 对最后一列去重，并记录不重复行数
+
+     cat test_awk.txt | awk '!a[$NF]++' | wc -l
