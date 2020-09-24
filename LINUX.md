@@ -324,3 +324,26 @@ ip_hash不能与backup同时使用
 ## nginx中的ip_hash技术
 
 > 能够将某个ip的请求定向到同一台后端，这样一来这个ip下的某个客户端和某个后端就能建立起稳固的session
+
+
+1.如何查看进程？  
+2.如何查看占用cpu最多进程？  
+ linux 根据进程名找它的pid  
+Linux你用过嘛？Linux的基本命令会吗？查一个进程占用哪些端口用什么命令？Linux上面杀掉所有Java进程的命令？  
+linux常用的命令，vi/vim剪切，不了解  
+常用的linux命令  
+linux上进程间是如何通信的？  
+Linux的IO多路复用了解吗？  
+Linux下进程的内存布局？  
+Linux IO多路复用的机制：select,poll,epoll。三种复用机制的区别与联系？  
+Linux常用命令  
+10、 Linux与Windows最大的区别  
+Linux内存模型  
+Linux线程 进程模型  
+IO多路复用，select，poll，epoll  
+Linux查端口命令（netstat）  
+查远程端口开放，并不会（telnet、nmap、netcat）  
+如何查看进程  
+如何查看进程状态  
+什么是僵尸进程、孤儿进程  
+Linux了解吧，Linux如何查看端口； netstat -nltp | grep ；  
