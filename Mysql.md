@@ -1,4 +1,4 @@
-# 各种sql语句表达（一定要去牛客LeetCode练习）
+![](https://github.com/sunxinle/work_interview/blob/master/mysql_img/%E4%B8%8D%E5%8F%AF%E9%87%8D%E5%A4%8D%E8%AF%BB.png)# 各种sql语句表达（一定要去牛客LeetCode练习）
 1. SELECT、UPDATE和DELETE语句  
 1. 以及使用 Mysql 的 JOIN 来联合多表查询：
     * INNER JOIN（内连接,或等值连接）：获取两个表中字段匹配关系的记录。
@@ -53,14 +53,18 @@ ___
 
 并发控制技术保证了事务的隔离性,使数据库的一致性状态不会因为并发执行的操作被破坏。
 日志恢复技术保证了事务的原子性,使一致性状态不会因事务或系统故障被破坏。同时使已提交的对数据库的修改不会因系统崩溃而丢失,保证了事务的持久性。
-![](https://github.com/sunxinle/work_interview/blob/master/1422237-20181122103102223-1059881337.png)
+
 数据库常见的并发异常情况：
-丢失更新
+丢失更改  
+![](https://github.com/sunxinle/work_interview/blob/master/mysql_img/%E4%B8%A2%E5%A4%B1%E4%BF%AE%E6%94%B9.png)
 丢失更新是指事务覆盖了其他事务对数据的已提交修改,导致这些修改好像丢失了一样。
 
 脏读
 脏读是指一个事务读取了另一个事务未提交的数据
+![](https://github.com/sunxinle/work_interview/blob/master/mysql_img/%E8%84%8F%E8%AF%BB.png)
 不可重复读
 不可重复读是指一个事务对同一数据的读取结果前后不一致。脏读和不可重复读的区别在于:前者读取的是事务未提交的脏数据,后者读取的是事务已经提交的数据,只不过因为数据被其他事务修改过导致前后两次读取的结果不一样,比如下面这种情况
+![](https://github.com/sunxinle/work_interview/blob/master/mysql_img/%E4%B8%8D%E5%8F%AF%E9%87%8D%E5%A4%8D%E8%AF%BB.png)
 幻读
 幻读是指事务读取某个范围的数据时，因为其他事务的操作导致前后两次读取的结果不一致。幻读和不可重复读的区别在于,不可重复读是针对确定的某一行数据而言,而幻读是针对不确定的多行数据。因而幻读通常出现在带有查询条件的范围查询中,比如下面这种情况:
+![](https://github.com/sunxinle/work_interview/blob/master/mysql_img/%E5%B9%BB%E8%AF%BB.png)
