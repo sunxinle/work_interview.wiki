@@ -83,7 +83,7 @@ SQL标准为事务定义了不同的隔离级别,从低到高依次是
 
 **隔离级别与可能的并发异常的对应情况如下表**  
 这种对应关系只是理论上的,对于特定的数据库实现不一定准确,比如mysql的Innodb存储引擎通过Next-Key Locking技术在可重复读级别就消除了幻读的可能，而串行化可以避免所有可能出现的并发异常,但是会极大的降低系统的并发处理能力  
-![](https://github.com/sunxinle/work_interview/blob/master/mysql_img/gelijibie.png)
+![](https://github.com/sunxinle/work_interview/blob/master/mysql_img/gelijibie.png)  
 
 
 ## **事务隔离性的实现————常见的并发控制技术**
@@ -182,6 +182,22 @@ mysql中最基本的表策略，开销最小的策略，并发性低。表级锁
     杀死进程
     kill 进程ID
 
+## MVCC
+MVCC，全称Multi-Version Concurrency Control，即多版本并发控制。MVCC是一种并发控制的方法，一般在数据库管理系统中，实现对数据库的并发访问，在编程语言中实现事务内存  
+
+多版本并发控制（MVCC）是一种用来解决读-写冲突的无锁并发控制，也就是为事务分配单向增长的时间戳，为每个修改保存一个版本，版本与事务时间戳关联，读操作只读该事务开始前的数据库的快照。 所以MVCC可以为数据库解决以下问题:
+
+在并发读写数据库时，可以做到在读操作时不用阻塞写操作，写操作也不用阻塞读操作，提高了数据库并发读写的性能
+同时还可以解决脏读，幻读，不可重复读等事务隔离问题，但不能解决更新丢失问题
+
+MVCC + 悲观锁
+MVCC解决读写冲突，悲观锁解决写写冲突
+MVCC + 乐观锁
+MVCC解决读写冲突，乐观锁解决写写冲突
+这种组合的方式就可以最大程度的提高数据库并发性能，并解决读写冲突，和写写冲突导致的问题
+
+[MVCC1](https://www.cnblogs.com/myseries/p/10930910.html)  
+[MVCC2](https://www.jianshu.com/p/8845ddca3b23)  
 
 ### 基于时间戳的并发控制
 核心思想:对于并发可能冲突的操作,基于时间戳排序规则选定某事务继续执行,其他事务回滚  
@@ -310,12 +326,12 @@ InnoDB：提供事务支持事务，外部键等高级数据库功能。 具有�
 * 每个元素不保存数据，只用来索引，所有数据都保存在叶子节点  
 * 所有的叶子结点中包含了全部元素的信息，及指向含这些元素记录的指针，且叶子结点本身依关键字的大小自小而大顺序链接  
 * 所有的中间节点元素都同时存在于子节点，在子节点元素中是最大（或最小）元素  
-![](https://github.com/sunxinle/work_interview/blob/master/mysql_img/b+tree.png)
+![](https://github.com/sunxinle/work_interview/blob/master/mysql_img/b+tree.png)  
 **相比B-Tree 有三个优点**
 * 单一节点存储更多的元素，使得查询的IO次数更少  
 * 所有查询都要查找到叶子节点，查询性能稳定  
 * 所有叶子节点形成有序链表，便于范围查询  
-![](https://github.com/sunxinle/work_interview/blob/master/mysql_img/Btree.png)
+![](https://github.com/sunxinle/work_interview/blob/master/mysql_img/Btree.png)  
 
 **B树主要应用于文件系统，以及部分数据库索引，比如著名的非关系型数据库MongoDB**  
 **Hash索引**  
@@ -395,7 +411,7 @@ InnoDB：提供事务支持事务，外部键等高级数据库功能。 具有�
 非聚簇索引：将数据与索引分开存储，索引结构的叶子节点指向了数据对应的位置  
 
 在innodb中，在聚簇索引之上创建的索引称之为辅助索引，非聚簇索引都是辅助索引，像复合索引、前缀索引、唯一索引。辅助索引叶子节点存储的不再是行的物理位置，而是主键值，辅助索引访问数据总是需要二次查找  
-![](https://github.com/sunxinle/work_interview/blob/master/mysql_img/suoyin.jpg)
+![](https://github.com/sunxinle/work_interview/blob/master/mysql_img/suoyin.jpg)  
 InnoDB使用的是聚簇索引，将主键组织到一棵B+树中，而行数据就储存在叶子节点上，若使用"where id = 14"这样的条件查找主键，则按照B+树的检索算法即可查找到对应的叶节点，之后获得行数据  
 若对Name列进行条件搜索，则需要两个步骤：第一步在辅助索引B+树中检索Name，到达其叶子节点获取对应的主键。第二步使用主键在主索引B+树种再执行一次B+树检索操作，最终到达叶子节点即可获取整行数据。（重点在于通过其他键需要建立辅助索引）  
  
@@ -407,9 +423,8 @@ InnoDB使用的是聚簇索引，将主键组织到一棵B+树中，而行数据
 聚簇索引默认是主键，如果表中没有定义主键，InnoDB 会选择一个唯一且非空的索引代替。如果没有这样的索引，InnoDB 会隐式定义一个主键（类似oracle中的RowId）来作为聚簇索引。如果已经设置了主键为聚簇索引又希望再单独设置聚簇索引，必须先删除主键，然后添加我们想要的聚簇索引，最后恢复设置主键即可  
 
 MyISAM使用的是非聚簇索引，非聚簇索引的两棵B+树看上去没什么不同，节点的结构完全一致只是存储的内容不同而已，主键索引B+树的节点存储了主键，辅助键索引B+树存储了辅助键。表数据存储在独立的地方，这两颗B+树的叶子节点都使用一个地址指向真正的表数据，对于表数据来说，这两个键没有任何差别。由于索引树是独立的，通过辅助键检索无需访问主键的索引树。
-![](https://github.com/sunxinle/work_interview/blob/master/mysql_img/suoyin2.jpg)
+![](https://github.com/sunxinle/work_interview/blob/master/mysql_img/suoyin2.jpg)  
 
-使用聚簇索引的优势：
 
 **每次使用辅助索引检索都要经过两次B+树查找，看上去聚簇索引的效率明显要低于非聚簇索引，这不是多此一举吗？聚簇索引的优势在哪？**
 
@@ -466,7 +481,7 @@ MySQL 中查询超过指定时间的语句，被称之为「慢查询」
 **id**  
 如果是子查询，id的序号会递增，id值越大优先级越高，越先被执行  
 id如果相同，可以认为是一组，从上往下顺序执行；在所有组中，id值越大，优先级越高，越先执行  
-**select_type**  
+**select_type(重点解读)**  
 查询中每个select子句的类型  
 
 SIMPLE(简单SELECT,不使用UNION或子查询等)  
@@ -481,7 +496,7 @@ UNCACHEABLE SUBQUERY(一个子查询的结果不能被缓存，必须重新评�
 **table**    
 显示这一行的数据是关于哪张表的.有时不是真实的表名字,看到的是derivedx(x是个数字,我的理解是第几步执行的结果)  
 
-**type**  
+**type(重点解读)**  
 表示MySQL在表中找到所需行的方式，又称“访问类型”    
 常用的类型有： ALL, index, range, ref, eq_ref, const, system, NULL（从左到右，性能从差到好）  
 
@@ -511,7 +526,7 @@ key列显示MySQL实际决定使用的键（索引）. 如果没有选择索引�
 
 **rows** 表示MySQL根据表统计信息及索引选用情况，估算的找到所需的记录所需要读取的行数  
 
-**Extra**
+**Extra（重点解读）**
 该列包含MySQL解决查询的详细信息,有以下几种情况：
 
 * Using where:  
@@ -548,6 +563,23 @@ MySQL中无法利用索引完成的排序操作称为“文件排序”
 **一般定位慢查询会有两种解决方案：**
 1. 根据慢查询日志定位  
 1. 使用show processlist定位，查询正在执行的慢查询  
+
+使用慢查询日志，一般分为四步：  
+开启慢查询日志。  
+设置慢查询阀值。  
+确定慢查询日志路径。  
+确定慢查询日志的文件名。 
+开启慢查询日志（默认是关闭的）： 
+
+`mysql> set global slow_query_log = on;`  
+`Query OK, 0 rows affected (0.00 sec)`   
+设置慢查询时间限制（查询时间只要大于这个值都将记录到慢查询日志中，单位：秒）：  
+`mysql> set global long_query_time = 1;`  
+`Query OK, 0 rows affected (0.00 sec)`  
+确定慢查询日志路径：  
+`mysql> show global variables like "datadir";`
+确定慢查询日志文件名：  
+`mysql> show global variables like "slow_query_log_file";`
 
 ## 数据库设计范式  
 * 第一范式：属性具有原子性，不可再分解，即不能表中有表
