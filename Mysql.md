@@ -1,4 +1,4 @@
-![](https://github.com/sunxinle/work_interview/blob/master/mysql_img/%E4%B8%8D%E5%8F%AF%E9%87%8D%E5%A4%8D%E8%AF%BB.png)# 各种sql语句表达（一定要去牛客LeetCode练习）
+# 各种sql语句表达（一定要去牛客LeetCode练习）
 1. SELECT、UPDATE和DELETE语句  
 1. 以及使用 Mysql 的 JOIN 来联合多表查询：
     * INNER JOIN（内连接,或等值连接）：获取两个表中字段匹配关系的记录。
