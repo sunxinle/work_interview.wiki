@@ -1,28 +1,28 @@
 # 各种sql语句表达（一定要去牛客LeetCode练习）
 1. SELECT、UPDATE和DELETE语句  
 1. 以及使用 Mysql 的 JOIN 来联合多表查询：
-    * INNER JOIN（内连接,或等值连接）：获取两个表中字段匹配关系的记录。
-    *  LEFT JOIN（左连接）：获取左表所有记录，即使右表没有对应匹配的记录。
-    *  RIGHT JOIN（右连接）： 与 LEFT JOIN 相反，用于获取右表所有记录，即使左表没有对应匹配的记录。
+    * INNER JOIN（内连接,或等值连接）：获取两个表中字段匹配关系的记录  
+    *  LEFT JOIN（左连接）：获取左表所有记录，即使右表没有对应匹配的记录  
+    *  RIGHT JOIN（右连接）： 与 LEFT JOIN 相反，用于获取右表所有记录，即使左表没有对应匹配的记录  
 
 1. 数据库之删除表数据delete和drop、truncate的用法
     * **drop**  
 命令格式：drop table  tb      （---tb表示数据表的名字,下同）  
-说明：删除内容和定义，释放空间。简单来说就是把整个表去掉.以后要新增数据是不可能的,除非新增一个表。
+说明：删除内容和定义，释放空间。简单来说就是把整个表去掉.以后要新增数据是不可能的,除非新增一个表  
     * **truncate**  
 命令格式：drop table  tb  
-说明：删除内容、释放空间但不删除定义，数据表的结构还在，它只是清空表数据而已。
+说明：删除内容、释放空间但不删除定义，数据表的结构还在，它只是清空表数据而已  
     * **delete**  
 命令格式：delete table tb   或  delete table tb where 条件  
-说明：删除内容不删除定义，不释放空间。delete table tb 虽然也是删除整个表的数据,但系统一行一行地删,效率较truncate低。
+说明：删除内容不删除定义，不释放空间。delete table tb 虽然也是删除整个表的数据,但系统一行一行地删,效率较truncate低  
     * **三者比较**
-        1. truncate table 在功能上与不带 WHERE 子句的 delete语句相同，二者均删除表中的全部行，但 truncate 比 delete速度快，使用的系统和事务日志资源少。
+        1. truncate table 在功能上与不带 WHERE 子句的 delete语句相同，二者均删除表中的全部行，但 truncate 比 delete速度快，使用的系统和事务日志资源少  
 
-        1. delete 语句每次删除一行，并在事务日志中为所删除的每行记录一项，所以可以对delete操作进行rollback。而truncate 在各种表上无论是大的还是小的都非常快。truncate 是一个DDL语言，向其他所有的DDL语言一样，它将被隐式提交，不能对 truncate 使用ROLLBACK命令,如果有ROLLBACK命令Delete将被撤销，而 truncate 则不会被撤销。
+        1. delete 语句每次删除一行，并在事务日志中为所删除的每行记录一项，所以可以对delete操作进行rollback。而truncate 在各种表上无论是大的还是小的都非常快。truncate 是一个DDL语言，向其他所有的DDL语言一样，它将被隐式提交，不能对 truncate 使用ROLLBACK命令,如果有ROLLBACK命令Delete将被撤销，而 truncate 则不会被撤销  
 
-        1. truncate当表被清空后表和表的索引讲重新设置成初始大小，而delete则不能。在对整个表和索引进行完全浏览时，经过 truncate 操作后的表比Delete操作后的表要快得多。
+        1. truncate当表被清空后表和表的索引讲重新设置成初始大小，而delete则不能。在对整个表和索引进行完全浏览时，经过 truncate 操作后的表比Delete操作后的表要快得多  
 
-        1. truncate 不能触发任何Delete触发器,不能清空父表。
+        1. truncate 不能触发任何Delete触发器,不能清空父表  
 
 ___
 # 数据库事务
@@ -281,19 +281,176 @@ mysql中最基本的表策略，开销最小的策略，并发性低。表级锁
 由于T1只有start记录,将会对T1进行撤销,执行相应的undo操作,撤销完毕将写入一条abort记录  
 ___
 # 存储引擎
-InnoDB vs MyISAM
-mysql 5.5及之后版本默认存储引擎，和myisam不同的是，innodb是一种事务型存储引擎。也就是说，innodb是支持事务的acid特性的。
+InnoDB vs MyISAM   和myisam不同的是，innodb是一种事务型存储引擎。innodb是支持事务的acid特性
 
-支持事务
-支持外键。
-支持行级锁。
-MyISAM是MySQL5.5版之前的默认数据库引擎，不支持事务处理。
-
-事务支持
-MyISAM：强调的是性能，每次查询具有原子性,其执行数度比InnoDB类型更快，但是不提供事务支持。
-InnoDB：提供事务支持事务，外部键等高级数据库功能。 具有事务(commit)、回滚(rollback)和崩溃修复能力(crash recovery capabilities)的事务安全(transaction-safe (ACID compliant))型表。
-MyISAM：支持 FULLTEXT类型的全文索引 InnoDB：不支持FULLTEXT类型的全文索引，
+1. 支持事务
+1. 支持外键  
+1. 支持行级锁  
+MyISAM是MySQL5.5版之前的默认数据库引擎，不支持事务处理  
+* 事务支持
+MyISAM：强调的是性能，每次查询具有原子性,其执行数度比InnoDB类型更快，但是不提供事务支持  
+InnoDB：提供事务支持事务，外部键等高级数据库功能。 具有事务(commit)、回滚(rollback)和崩溃修复能力(crash recovery capabilities)的事务安全(transaction-safe * (ACID compliant))型表  
+* MyISAM：支持 FULLTEXT类型的全文索引 InnoDB：不支持FULLTEXT类型的全文索引  
 
 # 索引
-索引类型
-MyISAM：支持 FULLTEXT类型的全文索引 InnoDB：不支持FULLTEXT类型的全文索引，
+## 索引类型
+### 数据结构角度
+**B+树特征**
+* 每个元素不保存数据，只用来索引，所有数据都保存在叶子节点  
+* 所有的叶子结点中包含了全部元素的信息，及指向含这些元素记录的指针，且叶子结点本身依关键字的大小自小而大顺序链接  
+* 所有的中间节点元素都同时存在于子节点，在子节点元素中是最大（或最小）元素  
+
+**相比B-Tree 有三个优点**
+* 单一节点存储更多的元素，使得查询的IO次数更少  
+* 所有查询都要查找到叶子节点，查询性能稳定  
+* 所有叶子节点形成有序链表，便于范围查询  
+
+**Hash索引**  
+基于hash表。所以这种索引只支持精确查找，不支持范围查找，不支持排序。这意味着范围查找或ORDER BY都要依赖server层的额外工作  
+
+### 从逻辑角度  
+**主键索引**  
+特殊的唯一索引，不允许有空值。主键是一种唯一性索引，==每个表只能有一个主键==，在单表查询中，PRIMARY主键索引与UNIQUE唯一索引的检索效率并没有多大的区别，但在关联查询中，PRIMARY主键索引的检索速度要高于UNIQUE唯一索引  
+
+**普通索引**  
+最基本的索引，没有任何约束限制  
+
+**唯一索引**  
+和普通索引类似，但是具有唯一性约束  
+
+**复合索引**
+复合索引指多个字段上创建的索引，使用复合索引时遵循最左前缀集合. 分别三次建立了INDEX 普通索引,会分别检索三条索引.如果用联合索引只会一次检索三条索引  
+
+**全文索引**
+全文索引只可以在VARCHAR或者TEXT类型的列上创建  
+注意：==首先检索辅助索引获得数据记录主键，然后用主键到主索引中检索获得数据记录==
+
+**使用原则**
+1. 最适合创建索引的列是出现在WHERE或ON子句中的列，或连接子句中的列而不是出现在SELECT关键字后的列。
+
+1. 对于字符串进行索引，应该制定一个前缀长度，可以节省大量的索引空间  
+
+1. 避免创建过多的索引，索引会额外占用磁盘空间，降低写操作效率  
+
+1. 联合索引最左前缀匹配原则
+
+1. =和in可以乱序，比如a = 1 and b = 2 and c = 3 建立(a,b,c)索引可以任意顺序，mysql的查询优化器会帮你优化成索引可以识别的形式。
+
+1. 尽量选择区分度高的列作为索引。值重复少
+
+1. 索引列不能参与计算，比如from_unixtime(create_time) = ’2014-05-29’就不能使用到索引
+
+1. LIKE查询，%不能在前  
+
+1. 如果关键词or前面的条件中的列有索引，后面的没有，所有列的索引都不会被用到  
+
+1. 列类型是字符串，查询时一定要给值加引号，否则索引失效  
+
+1. 创建MySQL联合索引需遵循前缀原则
+
+1. 在MySQL里NULL值的列也是走索引的.如果计划对列进行索引，就要尽量避免把它设置为可空，MySQL难以优化引用了可空列的查询,它会使索引、索引统计和值更加复杂  
+
+1. SELECT FROM users WHERE YEAR(adddate) < 2007;语句不会用到索引，因为只要列涉及到运算，MySQL就不会使用索引  
+
+### 聚簇索引和非聚簇索引
+聚簇索引并不是一种单独的索引类型，而是一种数据存储方式  
+
+* MyISAM的是非聚簇索引.主索引和辅助索引没啥区别，只是主索引中的key一定得是唯一的.主键索引B+树的节点存储了主键，辅助键索引B+树存储了辅助键。表数据存储在独立的地方 由于索引树是独立的，**通过辅助键检索无需访问主键的索引树 ** 
+* InnoDB使用的是聚簇索引. 将主键组织到一棵B+树中，而行数据就储存在叶子节点上，若使用"where id =14"这样的条件查找主键，则按照B+树的检索算法即可查找到对应的叶节点，之后获得行数据 
+* 若对Name列进行条件搜索，则需要两个步骤：第一步在辅助索引B+树中检索Name，到达其叶子节点获取对应的主键。第二步使用主键在主索引B+树种再执行一次B+树检索操作，最终到达叶子节点即可获取整行数据 
+
+## 优化慢查询  
+
+    select
+       count(*) 
+    from
+       task 
+    where
+       status=2 
+       and operator_id=20839 
+       and operate_time>1371169729 
+       and operate_time<1371174603 
+       and type=2;
+
+根据最左匹配原则，最开始的sql语句的索引应该是status、operator_id、type、operate_time的联合索引； 那么索引建立成(status,type,operator_id,operate_time)就是非常正确的  
+
+    where
+       status=2 
+       and operator_id=20839 
+       and type=2;
+       and operate_time>1371169729 
+       and operate_time<1371174603 
+
+**_explain详解_**  
+    explain SELECT * from info where uid = (SELECT uid from user where uid=1)  
+
+
+|  id  |   select_type  |  table  |  type  |  possible_keys  |   key  |  key_len  |  ref  |  rows  |  extra  |
+|--------|--------|--------|-------|--------|--------|--------|-------|  -------  |  ------- |
+|   1    |   PRIMARY |  info   |  ALL |  |   |  |  |  2  |  Using where  |
+|   2    |   SUBQUERY |  user   | const |PRIMARY|PRIMARY| 4 | const |  1  |  Using index  |
+
+id
+如果是子查询，id的序号会递增，id值越大优先级越高，越先被执行
+id如果相同，可以认为是一组，从上往下顺序执行；在所有组中，id值越大，优先级越高，越先执行
+select_type
+查询中每个select子句的类型
+
+SIMPLE(简单SELECT,不使用UNION或子查询等)  
+PRIMARY(查询中若包含任何复杂的子部分,最外层的select被标记为PRIMARY)  
+UNION(UNION中的第二个或后面的SELECT语句)  
+DEPENDENT UNION(UNION中的第二个或后面的SELECT语句，取决于外面的查询)  
+UNION RESULT(UNION的结果)  
+SUBQUERY(子查询中的第一个SELECT)  
+DEPENDENT SUBQUERY(子查询中的第一个SELECT，取决于外面的查询)  
+DERIVED(派生表的SELECT, FROM子句的子查询)  
+UNCACHEABLE SUBQUERY(一个子查询的结果不能被缓存，必须重新评估外链接的第一行)  
+table  显示这一行的数据是关于哪张表的.有时不是真实的表名字,看到的是derivedx(x是个数字,我的理解是第几步执行的结果)  
+
+**type **
+表示MySQL在表中找到所需行的方式，又称“访问类型”    
+常用的类型有： ALL, index, range, ref, eq_ref, const, system, NULL（从左到右，性能从差到好）  
+
+1. ALL：Full Table Scan， MySQL将遍历全表以找到匹配的行  
+
+1. index: Full Index Scan，index与ALL区别为index类型只遍历索引树  
+
+1. range:只检索给定范围的行，使用一个索引来选择行  
+
+1. ref: 表示上述表的连接匹配条件，即哪些列或常量被用于查找索引列上的值  
+
+1. eq_ref: 类似ref，区别就在使用的索引是唯一索引，对于每个索引键值，表中只有一条记录匹配，简单来说，就是多表连接中使用primary key或者 unique key作为关联条件  
+
+1. const、system: 当MySQL对查询某部分进行优化，并转换为一个常量时，使用这些类型访问。如将主键置于where列表中，MySQL就能将该查询转换为一个常量,system是const类型的特例，当查询的表只有一行的情况下，使用system  
+
+1. NULL: MySQL在优化过程中分解语句，执行时甚至不用访问表或索引，例如从一个索引列里选取最小值可以通过单独索引查找完成  
+
+**possible_keys**
+指出MySQL能使用哪个索引在表中找到记录，查询涉及到的字段上若存在索引，则该索引将被列出，但不一定被查询使用  
+
+**Key**
+key列显示MySQL实际决定使用的键（索引）. 如果没有选择索引，键是NULL. 要想强制MySQL使用或忽视possible_keys列中的索引，在查询中使用FORCE INDEX、USE INDEX或者IGNORE INDEX。
+
+**key_len**表示索引中使用的字节数，可通过该列计算查询中使用的索引的长度  
+
+**ref**表示上述表的连接匹配条件，即哪些列或常量被用于查找索引列上的值  
+
+**rows** 表示MySQL根据表统计信息及索引选用情况，估算的找到所需的记录所需要读取的行数  
+
+**Extra**
+该列包含MySQL解决查询的详细信息,有以下几种情况：
+
+* Using where:列数据是从仅仅使用了索引中的信息而没有读取实际的行动的表返回的，这发生在对表的全部的请求列都是同一个索引的部分的时候，表示mysql服务器将在存储引擎检索行后再进行过滤
+
+* Using temporary：表示MySQL需要使用临时表来存储结果集，常见于排序和分组查询
+
+* Using filesort：MySQL中无法利用索引完成的排序操作称为“文件排序”
+
+* Using join buffer：改值强调了在获取连接条件时没有使用索引，并且需要连接缓冲区来存储中间结果。如果出现了这个值，那应该注意，根据查询的具体情况可能需要添加索引来改进能。
+
+* Impossible where：这个值强调了where语句会导致没有符合条件的行。
+
+* Select tables optimized away：这个值意味着仅通过使用索引，优化器可能仅从聚合函数结果中返回一行
+
+
+
