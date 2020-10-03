@@ -113,7 +113,7 @@ ___
 
 ___
 
-## [awk](https://www.jb51.net/article/98140.htm)  
+## [awk](https://baike.baidu.com/item/Awk/3794293?fr=aladdin)  
 ## [具体命令](https://segmentfault.com/a/1190000020178452?utm_source=tag-newest)
 awk去掉重复的模式如下    
 `!a[]++`  
